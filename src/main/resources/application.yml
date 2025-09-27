@@ -1,0 +1,42 @@
+server:
+  port: 8080
+
+debug: true
+
+############## Sa-Token 配置 ##############
+sa-token:
+  # 开启 jwt 模式
+  token-type: jwt
+  # 签名密钥（必须更换）
+  jwt-secret-key: sa-token-secret-2025-09-27
+  # token 有效期（秒） 24h
+  timeout: 86400
+  # 允许并发登录
+  is-concurrent: true
+  # 不同终端不共享 token
+  is-share: false
+  # token 风格
+  token-style: random-32
+
+spring:
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    url: jdbc:mysql://localhost:3306/sa_token_test?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=GMT%2b8
+    username: root
+    password: 123456
+    hikari:
+      connection-timeout: 30000  # 连接超时时间（30秒）
+      maximum-pool-size: 10      # 最大连接数
+      idle-timeout: 600000
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+############## MyBatis 配置 ##############
+mybatis:
+  mapper-locations: classpath:mapper/*.xml  # 关键配置：扫描 mapper 目录下的 XML 文件
+  type-aliases-package: com.example.entity  # 实体类别名包，可选

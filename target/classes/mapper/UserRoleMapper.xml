@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.UserRoleMapper">
+
+    <!-- 修复：将 #{it.id} 改为 #{it.userId}，匹配实体类的 userId 字段 -->
+    <insert id="saveBatch">
+        insert into user_role (user_id, role) values
+        <foreach collection="list" item="it" separator=",">
+            <if test="it.userId != null and it.role != null">
+                (#{it.userId}, #{it.role})
+            </if>
+        </foreach>
+        <!-- 修正：用 OGNL 支持的方式判断空列表，避免 lambda 表达式 -->
+        <if test="list == null or list.size() == 0">
+            <!-- 当列表为空时，添加一个不生效的语句避免 SQL 语法错误 -->
+            (null, null) where 1 = 0
+        </if>
+    </insert>
+
+    <insert id="addRole">
+        insert into user_role (user_id, role) values (#{id}, #{role})
+    </insert>
+
+    <!-- 修复：将 #{id] 改为 #{id}，修正方括号为花括号 -->
+    <delete id="removeRole">
+        delete from user_role where user_id = #{id} and role = #{role}
+    </delete>
+
+    <select id="selectByUserId" resultType="com.example.entity.UserRole">
+        select * from user_role where user_id = #{id}
+    </select>
+</mapper>

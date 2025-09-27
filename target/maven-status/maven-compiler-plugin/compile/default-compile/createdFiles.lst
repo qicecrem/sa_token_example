@@ -1,0 +1,14 @@
+com\example\result\Result$Message.class
+com\example\entity\User.class
+com\example\controller\loginController.class
+com\example\config\StpInterfaceImpl.class
+com\example\result\Result$Code.class
+com\example\controller\UserController.class
+com\example\entity\UserRole.class
+com\example\exception\CustomException.class
+com\example\config\SaTokenConfigure.class
+com\example\mapper\UserRoleMapper.class
+com\example\SaTokenApplication.class
+com\example\mapper\UserMapper.class
+com\example\result\Result.class
+com\example\service\UserService.class
